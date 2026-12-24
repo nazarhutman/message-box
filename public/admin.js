@@ -23,12 +23,15 @@ async function loadMessages() {
       const heading = document.createElement("h2");
       const date = document.createElement("time");
       const body = document.createElement("p");
+      const metadata = document.createElement("p");
 
       heading.textContent = message.name;
       date.dateTime = message.created_at;
       date.textContent = new Date(message.created_at).toLocaleString("uk-UA");
       body.textContent = message.message;
-      item.append(heading, date, body);
+      metadata.className = "message-metadata";
+      metadata.textContent = `IP: ${message.ip_address || "невідома"} · Браузер: ${message.user_agent || "невідомий"}`;
+      item.append(heading, date, body, metadata);
       list.append(item);
     }
   } catch (error) {
