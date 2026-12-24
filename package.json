@@ -1,0 +1,19 @@
+{
+  "name": "message-box",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small public message form with a private inbox.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "pg": "^8.16.0"
+  }
+}
