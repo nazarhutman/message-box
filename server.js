@@ -82,7 +82,7 @@ app.get("/admin", requireAdmin, (req, res) => {
 app.get("/api/messages", requireAdmin, async (req, res, next) => {
   try {
     const result = await pool.query(
-      "SELECT id, name, message, created_at FROM messages ORDER BY created_at DESC LIMIT 200"
+      "SELECT id, name, message, ip_address, user_agent, created_at FROM messages ORDER BY created_at DESC LIMIT 200"
     );
     res.set("Cache-Control", "no-store");
     res.json(result.rows);
@@ -97,14 +97,14 @@ app.post("/api/messages", submissionLimit, async (req, res, next) => {
 
   if (!name || name.length > 100 || !message || message.length > 4000) {
     return res.status(400).json({
-      error: "Вкажіть ім'я (до 100 символів) і повідомлення (до 4000 символів)."
+      error: "Неправильний логін"
     });
   }
 
   try {
     await pool.query(
-      "INSERT INTO messages (name, message) VALUES ($1, $2)",
-      [name, message]
+      "INSERT INTO messages (name, message, ip_address, user_agent) VALUES ($1, $2, $3, $4)",
+      [name, message, req.ip, req.get("user-agent") || null]
     );
     res.status(201).json({ ok: true });
   } catch (error) {
@@ -127,9 +127,13 @@ async function start() {
       id BIGSERIAL PRIMARY KEY,
       name VARCHAR(100) NOT NULL,
       message VARCHAR(4000) NOT NULL,
+      ip_address INET,
+      user_agent TEXT,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `);
+  await pool.query("ALTER TABLE messages ADD COLUMN IF NOT EXISTS ip_address INET");
+  await pool.query("ALTER TABLE messages ADD COLUMN IF NOT EXISTS user_agent TEXT");
 
   app.listen(port, () => {
     console.log(`Message box listening on port ${port}`);
