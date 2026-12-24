@@ -23,7 +23,7 @@ form.addEventListener("submit", async (event) => {
     }
 
     form.reset();
-    statusMessage.textContent = "Дякую! Повідомлення надіслано.";
+    statusMessage.textContent = "Помилка входу.";
     statusMessage.className = "status success";
   } catch (error) {
     statusMessage.textContent = error.message || "Не вдалося з'єднатися із сервером.";
