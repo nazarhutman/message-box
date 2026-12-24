@@ -64,7 +64,7 @@ label {
 }
 
 input,
-textarea {
+input {
   width: 100%;
   padding: 13px 14px;
   border: 1px solid #dcded5;
