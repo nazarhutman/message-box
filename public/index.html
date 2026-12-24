@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2ec">
+    <title>Напишіть мені</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="card">
+      <p class="eyebrow">ФОРМА ЗВ'ЯЗКУ</p>
+      <h1>Напишіть мені</h1>
+      <p class="intro">Залиште ім'я та повідомлення — я його отримаю.</p>
+
+      <form id="message-form">
+        <label for="name">Ваше ім'я</label>
+        <input id="name" name="name" type="text" maxlength="100" autocomplete="name" required>
+
+        <label for="message">Повідомлення</label>
+        <textarea id="message" name="message" maxlength="4000" rows="5" required></textarea>
+
+        <button type="submit">Надіслати повідомлення</button>
+        <p id="form-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+  </body>
+</html>

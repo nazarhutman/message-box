@@ -1,0 +1,171 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", sans-serif;
+  color: #252822;
+  background: #f5f2ec;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 20px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 12% 15%, #e3ebe2 0, transparent 34%),
+    radial-gradient(ellipse at 90% 85%, #f0dfd0 0, transparent 32%),
+    #f5f2ec;
+}
+
+.card {
+  width: min(100%, 520px);
+  padding: 42px;
+  border: 1px solid #e6e1d8;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 90%);
+  box-shadow: 0 24px 70px rgb(46 48 39 / 9%);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #66745b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 2.7rem);
+  letter-spacing: -0.045em;
+}
+
+.intro {
+  margin: 12px 0 30px;
+  color: #6b6d65;
+  line-height: 1.6;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dcded5;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #718268;
+  outline: 3px solid rgb(113 130 104 / 16%);
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+button {
+  min-height: 48px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #52654b;
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #40533a;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 8px 0 0;
+  color: #6b6d65;
+  line-height: 1.5;
+}
+
+.success {
+  color: #35623b;
+}
+
+.error {
+  color: #a13d34;
+}
+
+.inbox {
+  width: min(100%, 760px);
+}
+
+.messages {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.messages li {
+  padding: 18px;
+  border: 1px solid #e6e1d8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.messages h2 {
+  display: inline;
+  margin: 0 10px 0 0;
+  font-size: 1rem;
+}
+
+.messages time {
+  color: #77796f;
+  font-size: 0.8rem;
+}
+
+.messages li p {
+  margin: 12px 0 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 24px 14px;
+  }
+
+  .card {
+    padding: 28px 22px;
+  }
+}
