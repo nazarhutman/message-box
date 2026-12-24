@@ -116,11 +116,11 @@ button:disabled {
 }
 
 .success {
-  color: #35623b;
+  color: #F00;
 }
 
 .error {
-  color: #a13d34;
+  color: #F00;
 }
 
 .inbox {
