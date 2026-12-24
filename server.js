@@ -1,7 +1,8 @@
 const crypto = require("node:crypto");
+const { isIP } = require("node:net");
 const path = require("node:path");
 const express = require("express");
-const { rateLimit } = require("express-rate-limit");
+const { rateLimit, ipKeyGenerator } = require("express-rate-limit");
 const { Pool } = require("pg");
 
 const port = Number(process.env.PORT) || 3000;
@@ -25,15 +26,23 @@ pool.on("error", (error) => {
 });
 
 app.disable("x-powered-by");
-app.set("trust proxy", 1);
 app.use(express.json({ limit: "16kb" }));
 app.use(express.static(path.join(__dirname, "public")));
+
+function getClientIp(req) {
+  if (process.env.RENDER === "true") {
+    const ip = req.get("CF-Connecting-IP")?.trim();
+    if (ip && isIP(ip)) return ip;
+  }
+  return req.socket.remoteAddress;
+}
 
 const submissionLimit = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
   standardHeaders: "draft-8",
   legacyHeaders: false,
+  keyGenerator: (req) => ipKeyGenerator(getClientIp(req)),
   message: { error: "Забагато спроб. Будь ласка, спробуйте пізніше." }
 });
 
@@ -104,7 +113,7 @@ app.post("/api/messages", submissionLimit, async (req, res, next) => {
   try {
     await pool.query(
       "INSERT INTO messages (name, message, ip_address, user_agent) VALUES ($1, $2, $3, $4)",
-      [name, message, req.ip, req.get("user-agent") || null]
+      [name, message, getClientIp(req), req.get("user-agent") || null]
     );
     res.status(201).json({ ok: true });
   } catch (error) {
